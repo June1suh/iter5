@@ -1,5 +1,5 @@
+
 from flask import Flask, render_template, request
-import jinja2
 
 app = Flask(__name__)
 
@@ -7,12 +7,24 @@ app = Flask(__name__)
 def home():
     return render_template('home.html')
 
+
 @app.route("/contact")
 def contact():
-    return render_template("contact.html", email=" ")
+    contacts = {
+        "email": "JSuh27@nmhschool.org",
+        "github": "June1suh",  
+        "phone": None          
+    }
+    is_student = True
+    return render_template("contact.html", contacts=contacts, is_student=is_student)
 
 @app.route("/about")
 def about():
-    return render_template("about.html", author=" ")
+    author = "June"
+    bio = "I am a student interested in web apps and data."
+    favorite_lang = "Python"
+    interests = ["Web development", "Data", "Automation"]
+    return render_template("about.html", name=author, bio=bio, favorite_lang=favorite_lang, interests=interests)
 
-app.run(debug=True)
+if __name__ == "__main__":
+    app.run(debug=True)

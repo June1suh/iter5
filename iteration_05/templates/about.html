@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}About{% endblock %}
+{% block content %}
+  <h1>About {{ name }}</h1>
+
+  <p>
+    {% if bio %}
+      {{ bio }}
+    {% else %}
+      Hi, I'm June. I'm building small projects to learn how web apps work.
+    {% endif %}
+  </p>
+
+  <p>
+    {% if favorite_lang %}
+      I'm especially interested in python and enjoy building things with it.
+    {% else %}
+      I enjoy exploring different programming languages and technologies.
+    {% endif %}
+  </p>
+
+  {% if interests %}
+    <h3>Interests</h3>
+    <ul>
+      {% for interest in interests %}
+        <li>{{ interest }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endblock %}

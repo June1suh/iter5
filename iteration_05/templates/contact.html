@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+  <h1>Contact</h1>
+  <p>Here are my contact infos.</p>
+
+  <ul>
+    <li>
+      Email:
+      {% if contacts.email %}
+        <a href="mailto:{{ contacts.email }}">{{ contacts.email }}</a>
+      {% else %}
+        <em>Email not available</em>
+      {% endif %}
+    </li>
+
+    <li>
+      GitHub:
+      {% if contacts.github %}
+        <a href="https://github.com/{{ contacts.github }}" target="_blank">{{ contacts.github }}</a>
+      {% else %}
+        <em>GitHub not available</em>
+      {% endif %}
+    </li>
+  </ul>
+
+  {% if contacts.phone %}
+    <p>Phone: {{ contacts.phone }}</p>
+  {% else %}
+    <p><em>Phone number not available.</em></p>
+  {% endif %}
+{% endblock %}
+<!-- ...existing code...

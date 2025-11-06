@@ -1,25 +1,71 @@
-<!DOCTYPE html>
-<html>
-<!-- Head tag contains metadata. Things that we don't see in the program like CSS links, Javascript imports if needed-->
+<!doctype html>
+<html lang="en">
 <head>
-    <!-- Title tag determines what ends up in browser tab -->
-    <!-- Since we want different pages, to have different titles, we use a jinja2 block -->
-    <!-- This means that templates which extend this one can replace the content of the title block with their own title.-->
-    <title> {% block title %}Flask UI{% endblock %} </title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{% block title %}My Site{% endblock %}</title>
+
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: "#2563eb",  
+              600: "#2563eb",
+              700: "#1d4ed8",
+            }
+          },
+          fontFamily: {
+            sans: ["ui-sans-serif","system-ui","-apple-system","Segoe UI","Roboto","Helvetica","Arial","Noto Sans","sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+
+
 </head>
+<body class="min-h-dvh bg-gray-50 text-gray-900 font-sans">
 
-<!-- Body tag opens the main visible part of the webpage. Everything shown in the browser window lives inside here.-->
-<body>
-    <!-- Navigation bar because I want all my pages to have the ability to navigate between other routes -->
-    <nav>
-        <a href="/">Home</a> |
-        <a href="/contact">Contact</a> |
-        <a href="/about">About</a>
-        <a href="/Tools used">Tools Used</a>
+  <header class="border-b bg-white sticky top-0 z-50">
+    <nav class="mx-auto max-w-5xl px-4 py-3 flex items-center justify-between">
+      <a href="{{ url_for('home') }}" class="text-lg font-bold tracking-tight">MySite</a>
+      <ul class="flex items-center gap-6">
+        <li>
+          <a href="{{ url_for('home') }}"
+             class="hover:text-brand transition {{ 'text-brand font-semibold' if active_page=='home' else 'text-gray-700' }}">
+            Home
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('about') }}"
+             class="hover:text-brand transition {{ 'text-brand font-semibold' if active_page=='about' else 'text-gray-700' }}">
+            About
+          </a>
+        </li>
+        <li>
+          <a href="{{ url_for('contact') }}"
+             class="hover:text-brand transition {{ 'text-brand font-semibold' if active_page=='contact' else 'text-gray-700' }}">
+            Contact
+          </a>
+        </li>
+      </ul>
     </nav>
-    <hr> <!-- This creates a horizontal line -->
+  </header>
 
-    <!-- This is where child templates will insert content -->
+  
+  <main class="mx-auto max-w-5xl px-4 py-10">
     {% block content %}{% endblock %}
+  </main>
+
+  <footer class="mt-16 border-t">
+    <div class="mx-auto max-w-5xl px-4 py-6 text-sm text-gray-500">
+      © {{ 2025 }} MySite
+    </div>
+  </footer>
 </body>
 </html>

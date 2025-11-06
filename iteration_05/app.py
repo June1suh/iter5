@@ -1,30 +1,17 @@
-
-from flask import Flask, render_template, request
-
+from flask import Flask, render_template
 app = Flask(__name__)
 
 @app.route("/")
 def home():
-    return render_template('home.html')
-
-
-@app.route("/contact")
-def contact():
-    contacts = {
-        "email": "JSuh27@nmhschool.org",
-        "github": "June1suh",  
-        "phone": None          
-    }
-    is_student = True
-    return render_template("contact.html", contacts=contacts, is_student=is_student)
+    return render_template("home.html", active_page="home")
 
 @app.route("/about")
 def about():
-    author = "June"
-    bio = "I am a student interested in web apps and data."
-    favorite_lang = "Python"
-    interests = ["Web development", "Data", "Automation"]
-    return render_template("about.html", name=author, bio=bio, favorite_lang=favorite_lang, interests=interests)
+    return render_template("about.html", active_page="about")
+
+@app.route("/contact")
+def contact():
+    return render_template("contact.html", active_page="contact")
 
 if __name__ == "__main__":
     app.run(debug=True)

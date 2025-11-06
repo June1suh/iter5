@@ -1,5 +1,32 @@
-{% extends 'base.html' %} <!-- We want it to base template but to populate info for home page inside -->
-{% block title %} Home {% endblock %} <!-- inside of the title block, insert 'Home' -->
-{% block content %} <!-- inside of the block content, insert 'Welcome to the Flask Jinja2 application' -->
-<h1>Welcome to the Flask UI App!</h1>
+{% extends "base.html" %}
+{% set active_page = 'home' %}
+{% block title %}Home · My Site{% endblock %}
+{% block content %}
+  <section class="text-center">
+    <h1>Welcome to My Site</h1>
+    <p class="mt-3 max-w-2xl mx-auto">
+      A simple Flask + Tailwind starter that keeps your pages consistent and professional.
+    </p>
+    <div class="mt-6 flex justify-center">
+      <a href="{{ url_for('about') }}" class="btn-brand">Learn more about me</a>
+    </div>
+  </section>
+
+
+<section class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="card">
+    <h3>Fast</h3>
+    <p class="mt-2">Tailwind utilities let you build quickly without custom CSS files.</p>
+  </div>
+  <div class="card">
+    <h3>Consistent</h3>
+    <p class="mt-2">Shared base template, spacing, and typography across pages.</p>
+  </div>
+  <div class="card">
+    <h3>Responsive</h3>
+    <p class="mt-2">Layouts use grid/flex with simple breakpoints.</p>
+    <a class="link mt-3 inline-block" href="{{ url_for('home') }}#features">Explore features</a>
+  </div>
+</section>
+
 {% endblock %}

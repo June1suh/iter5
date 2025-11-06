@@ -1,30 +1,23 @@
-{% extends 'base.html' %}
-{% block title %}About{% endblock %}
+{% extends "base.html" %}
+{% set active_page = 'about' %}
+{% block title %}About · My Site{% endblock %}
 {% block content %}
-  <h1>About {{ name }}</h1>
+  <h1>About Me</h1>
+  <p class="mt-2 max-w-2xl">A short intro and what this site is about.</p>
 
-  <p>
-    {% if bio %}
-      {{ bio }}
-    {% else %}
-      Hi, I'm June. I'm building small projects to learn how web apps work.
-    {% endif %}
-  </p>
-
-  <p>
-    {% if favorite_lang %}
-      I'm especially interested in python and enjoy building things with it.
-    {% else %}
-      I enjoy exploring different programming languages and technologies.
-    {% endif %}
-  </p>
-
-  {% if interests %}
-    <h3>Interests</h3>
-    <ul>
-      {% for interest in interests %}
-        <li>{{ interest }}</li>
-      {% endfor %}
-    </ul>
-  {% endif %}
+  
+  <section class="mt-8 card">
+    <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
+      <img src="{{ url_for('static', filename='images/profile.jpg') }}"
+           alt="Profile"
+           class="w-40 h-40 object-cover rounded-xl shadow">
+      <div class="flex-1">
+        <h2>Hi, I'm June</h2>
+        <p class="mt-2">
+          I build projects with Python, Flask, and Tailwind. 
+        </p>
+        <a href="{{ url_for('contact') }}" class="btn-brand mt-4">Contact me</a>
+      </div>
+    </div>
+  </section>
 {% endblock %}
